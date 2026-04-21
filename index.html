@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Workout Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Agentic intake builder</p>
+          <h1>Shape a training plan with structure and nuance.</h1>
+          <p class="hero-text">
+            Capture hard constraints like schedule and session length, then layer
+            in motivation, preferences, and coaching context for the planning
+            agent.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-label">Planner output will include</p>
+          <ul>
+            <li>Training frequency and duration guardrails</li>
+            <li>Goal and equipment-aware workout generation</li>
+            <li>Preference notes the agent can honor or clarify</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <p class="section-kicker">User intake</p>
+            <h2>Training Request</h2>
+            <p>
+              Use the strict controls for plan logic, then collect open-ended
+              notes that help the agent personalize tone, exercise selection, and
+              progression.
+            </p>
+          </div>
+
+          <form id="training-plan-form">
+            <div class="form-section">
+              <h3>Profile snapshot</h3>
+              <div class="field-grid two-up">
+                <label class="field">
+                  <span>Name</span>
+                  <input type="text" name="name" placeholder="Jordan" />
+                </label>
+                <label class="field">
+                  <span>Experience level</span>
+                  <select name="experienceLevel" required>
+                    <option value="">Select one</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Plan constraints</h3>
+
+              <fieldset class="choice-group">
+                <legend>How many workouts per week?</legend>
+                <div class="chip-grid">
+                  <label class="choice-chip">
+                    <input type="radio" name="workoutsPerWeek" value="2" required />
+                    <span>2</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="workoutsPerWeek" value="3" />
+                    <span>3</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="workoutsPerWeek" value="4" />
+                    <span>4</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="workoutsPerWeek" value="5" />
+                    <span>5</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="workoutsPerWeek" value="6" />
+                    <span>6</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend>How much time is available per workout?</legend>
+                <div class="chip-grid">
+                  <label class="choice-chip">
+                    <input type="radio" name="sessionDuration" value="20-30 min" required />
+                    <span>20-30 min</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="sessionDuration" value="30-45 min" />
+                    <span>30-45 min</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="sessionDuration" value="45-60 min" />
+                    <span>45-60 min</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="sessionDuration" value="60+ min" />
+                    <span>60+ min</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend>Preferred training days</legend>
+                <div class="chip-grid days-grid">
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Monday" />
+                    <span>Mon</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Tuesday" />
+                    <span>Tue</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Wednesday" />
+                    <span>Wed</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Thursday" />
+                    <span>Thu</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Friday" />
+                    <span>Fri</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Saturday" />
+                    <span>Sat</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="checkbox" name="preferredDays" value="Sunday" />
+                    <span>Sun</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-section">
+              <h3>Goals and logistics</h3>
+
+              <fieldset class="choice-group">
+                <legend>Primary goals</legend>
+                <div class="checkbox-stack">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="goals" value="Build muscle" />
+                    <span>Build muscle</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="goals" value="Lose fat" />
+                    <span>Lose fat</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="goals" value="Improve endurance" />
+                    <span>Improve endurance</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="goals" value="Get stronger" />
+                    <span>Get stronger</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="goals" value="Move better and stay healthy" />
+                    <span>Move better and stay healthy</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend>Available equipment</legend>
+                <div class="checkbox-stack">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="equipment" value="Full gym" />
+                    <span>Full gym</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="equipment" value="Dumbbells" />
+                    <span>Dumbbells</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="equipment" value="Barbell and rack" />
+                    <span>Barbell and rack</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="equipment" value="Resistance bands" />
+                    <span>Resistance bands</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="equipment" value="Bodyweight only" />
+                    <span>Bodyweight only</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="choice-group">
+                <legend>Training styles they enjoy</legend>
+                <div class="checkbox-stack">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="styles" value="Strength-focused" />
+                    <span>Strength-focused</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="styles" value="Circuit training" />
+                    <span>Circuit training</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="styles" value="Low impact" />
+                    <span>Low impact</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="styles" value="Conditioning intervals" />
+                    <span>Conditioning intervals</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="styles" value="Mobility and recovery" />
+                    <span>Mobility and recovery</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="form-section">
+              <h3>Subjective preferences</h3>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Favorite exercises or workout styles</span>
+                  <textarea
+                    name="favoriteMovements"
+                    rows="3"
+                    placeholder="Example: I really enjoy kettlebell work, incline dumbbell pressing, and brisk incline walks."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Exercises, constraints, or injuries to avoid</span>
+                  <textarea
+                    name="avoidances"
+                    rows="3"
+                    placeholder="Example: Avoid high-impact jumping and deep overhead pressing due to shoulder irritation."
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>Motivation and plan success criteria</span>
+                  <textarea
+                    name="motivation"
+                    rows="4"
+                    placeholder="Example: I want a plan that feels achievable after work and helps me rebuild consistency."
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Build intake payload</button>
+              <button type="button" class="secondary-button" id="load-demo-data">
+                Load demo inputs
+              </button>
+              <button type="button" class="secondary-button" id="send-to-llm">
+                Send to Anthropic
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel output-panel">
+          <div class="section-heading">
+            <p class="section-kicker">Collected data</p>
+            <h2>Planner Payload</h2>
+            <p>
+              This normalized object is ready to feed into a planning agent or
+              backend orchestration layer.
+            </p>
+          </div>
+
+          <div class="status-card" id="status-card">
+            Complete the form to preview the structured request.
+          </div>
+
+          <pre id="payload-preview" aria-live="polite"></pre>
+
+          <div class="subsection-heading">
+            <p class="section-kicker">Prompt prep</p>
+            <h3>Planning Brief</h3>
+          </div>
+          <pre id="brief-preview" aria-live="polite"></pre>
+
+          <div class="subsection-heading">
+            <p class="section-kicker">Model output</p>
+            <h3>Anthropic Response</h3>
+          </div>
+          <pre id="llm-response-preview" aria-live="polite"></pre>
+
+          <div class="subsection-heading">
+            <p class="section-kicker">Weekly routine</p>
+            <h3>Rendered Plan</h3>
+          </div>
+          <div id="routine-display" aria-live="polite"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
